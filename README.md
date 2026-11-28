@@ -21,6 +21,13 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>CTF, Signature Validation, Signature Algorithm Downgrade, Weak Symmetric Secrets, Signature Algorithm Confusion, exp, Cross-Service Relay</td>
     </tr>
     <tr>
+        <td><a href="Rooms/Ultra-Tech/readme.md">UltraTech</a></td>
+        <td>Medium</td>
+        <td>Linux</td>
+        <td>grey-box assessment, given the company's name (UltraTech) and server's IP address</td>
+        <td>CTF; Enumeration with Nmap, dirb, gobuster; vulnerable node.js API, Command Injection</td>
+    </tr>    
+    <tr>
         <td><a href="Rooms/Tomghost/readme.md">tomghost</a></td>
         <td>Easy</td>
         <td>Linux</td>
