@@ -146,7 +146,7 @@ Ran the above question's result for the first user through CrackStation.com. It 
 
 
 
-## Task 3: the root of all evil!  
+## Task 4: the root of all evil!  
 
 #### Q: What are the first 9 characters of the root user's private SSH key??
 A: MIIEo****
