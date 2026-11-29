@@ -25,7 +25,7 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>Medium</td>
         <td>Linux</td>
         <td>grey-box assessment, given the company's name (UltraTech) and server's IP address</td>
-        <td>CTF; Enumeration with Nmap, dirb, gobuster; vulnerable node.js API, Command Injection</td>
+        <td>CTF; Enumeration with Nmap, dirb, gobuster; vulnerable node.js API; Command Injection</td>
     </tr>    
     <tr>
         <td><a href="Rooms/Tomghost/readme.md">tomghost</a></td>
@@ -34,6 +34,13 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>Tomcat - ID'd recent vulnerabilities to try exploit the system, read files that you should not have access to.</td>
         <td>CTF, ghostcat vulnerability, Nmap, Gobuster, GTFObins, privelege escalation</td>
     </tr>
+    <tr>
+        <td><a href="Rooms//readme.md">...</a></td>
+        <td>Easy</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>  
     <tr>
         <td><a href="Rooms/Metasploit-Exploitation/readme.md">Metasploit: Exploitation</a></td>
         <td>Easy</td>

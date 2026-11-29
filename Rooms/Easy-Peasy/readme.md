@@ -1,0 +1,281 @@
+ # Easy Peasy 
+
+## Task 1: Enumeration through Nmap
+
+#### Q: How many ports are open? 
+A: 3
+
+How I got there: 
+```bash 
+nmap -sC -sV -sS -p- 10.65.161.140
+
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-11-29 01:51 UTC
+Nmap scan report for ip-10-65-161-140.ec2.internal (10.65.161.140)
+Host is up (0.00038s latency).
+Not shown: 65532 closed tcp ports (reset)
+PORT      STATE SERVICE VERSION
+80/tcp    open  http    nginx 1.16.1
+|_http-title: Welcome to nginx!
+| http-robots.txt: 1 disallowed entry 
+|_/
+|_http-server-header: nginx/1.16.1
+6498/tcp  open  ssh     OpenSSH 7.6p1 Ubuntu 4ubuntu0.3 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   2048 30:4a:2b:22:ac:d9:56:09:f2:da:12:20:57:f4:6c:d4 (RSA)
+|   256 bf:86:c9:c7:b7:ef:8c:8b:b9:94:ae:01:88:c0:85:4d (ECDSA)
+|_  256 a1:72:ef:6c:81:29:13:ef:5a:6c:24:03:4c:fe:3d:0b (ED25519)
+65524/tcp open  http    Apache httpd 2.4.43 ((Ubuntu))
+|_http-server-header: Apache/2.4.43 (Ubuntu)
+|_http-title: Apache2 Debian Default Page: It works
+| http-robots.txt: 1 disallowed entry 
+|_/
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 14.28 seconds
+
+```
+
+#### Q: What is the version of nginx?
+A: 1.16.1
+
+#### Q: What is running on the highest port?
+A: Apache 
+
+
+
+## Task 2: Compromising the machine
+
+Provided with the rockyou.txt wordlist. <br />
+
+
+#### Q: Using GoBuster, find flag 1.
+A: fl**{f1***_****}
+
+```bash
+dirb http://10.65.148.10:80
+
+-----------------
+DIRB v2.22    
+By The Dark Raver
+-----------------
+
+START_TIME: Sun Nov 29 07:21:41 2026
+URL_BASE: http://10.65.148.10:80/
+WORDLIST_FILES: /usr/share/dirb/wordlists/common.txt
+
+-----------------
+
+GENERATED WORDS: 4612                                                          
+
+---- Scanning URL: http://10.65.148.10:80/ ----
+==> DIRECTORY: http://10.65.148.10:80/hidden/                                                                         
++ http://10.65.148.10:80/index.html (CODE:200|SIZE:612)                                                               
++ http://10.65.148.10:80/robots.txt (CODE:200|SIZE:43)                                                                
+                                                                                                                      
+---- Entering directory: http://10.65.148.10:80/hidden/ ----
++ http://10.65.148.10:80/hidden/index.html (CODE:200|SIZE:390)                                                        
+==> DIRECTORY: http://10.65.148.10:80/hidden/whatever/                                                                
+                                                                                                                      
+---- Entering directory: http://10.65.148.10:80/hidden/whatever/ ----
++ http://10.65.148.10:80/hidden/whatever/index.html (CODE:200|SIZE:435)                                               
+                                                                                                                      
+-----------------
+END_TIME: Sun Nov 29 07:21:46 2026
+DOWNLOADED: 13836 - FOUND: 4
+```
+
+ Pulling up http://10.65.148.10:80/hidden/whatever/index.html in FireFox, the Response showed: 
+```html
+ <p hidden>ZmxhZ3tmMXJzN19mbDRnfQ==</p>
+```
+
+Ran it through CyberChef with the "From Base64" encoding: 
+```bash 
+fl**{f1***_****}
+```
+<br /><br />
+
+
+
+#### Q: flag 2?
+A:  flag{xx_xxxxxd_****}
+
+
+```bash
+#-v for verbose mode to see HTTP status codes along with any paths: 
+gobuster dir -w /usr/share/wordlists/dirb/common.txt -u http://10.65.161.140 -v | less
+#returned mostly (Status: 404) but also these: 
+^MESC[2KFound: /index.html           (Status: 200) [Size: 10818]
+#...
+^MESC[2KFound: /robots.txt           (Status: 200) [Size: 153]
+#...
+^MESC[2KFound: /server-status        (Status: 403) [Size: 281]
+```
+
+Ran a curl request for robots.txt and saw an allowed User-Agent: 
+```bash
+curl -s http://10.65.161.140:65524/robots.txt 
+
+User-Agent:* Disallow:/ 
+Robots Not Allowed 
+User-Agent:a18672860d0510e5ab6699730763b250 
+Allow:/ 
+This Flag Can Enter But Only This Flag No More Exceptions
+```
+
+The User-Agent string value looks like an MD5 or MD4 hash - a18672860d0510e5ab6699730763b250.
+```bash 
+hashcat -m 0 -a 0 hash_flag2.txt # MD5 
+john --format=Raw-MD5 --wordlist=/usr/share/wordlists/rockyou.txt hash_flag2.txt 
+```
+
+
+<br />
+
+
+
+
+
+#### Q: Crack the hash with easypeasy.txt, What is the flag 3?
+A: flag{9fdafb**************************}
+
+Using the User-Agent to try the /index.html page on Apache: 
+```bash 
+curl -s -A 'a18672860d0510e5ab6699730763b250' http://10.65.161.140:65524/
+
+#...
+    Apache 2 It Works For Me
+	<p hidden>its encoded with ba....:ObsJmP173N2X6dOrAgEAL0Vu</p>
+#...
+  Fl4g 3 : flag{9fdafb**************************}
+```
+<br />
+
+#### Q: What is the hidden directory?
+A: /n0th1ng3ls3m4tt3r
+
+CyberChef "From Base62" encoding seems to decode ```ba....:ObsJmP173N2X6dOrAgEAL0Vu``` 
+```bash 
+/n0th1ng3ls3m4tt3r
+```
+<img src="images/task2_f1_base62.png" width="800" /><br /><br />
+
+
+```bash
+#trying the above Base32 decoded value as a hidden directory:  
+curl -s -A 'a18672860d0510e5ab6699730763b250' http://10.65.161.140:65524/n0th1ng3ls3m4tt3r
+
+
+# the IP of the Lab Machine changed from 10.65.161.140 to 10.65.172.110 after a restart:  
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>301 Moved Permanently</title>
+</head><body>
+<h1>Moved Permanently</h1>
+<p>The document has moved <a href="http://10.65.172.110:65524/n0th1ng3ls3m4tt3r/">here</a>.</p>
+<hr>
+<address>Apache/2.4.43 (Ubuntu) Server at 10.65.172.110 Port 65524</address>
+</body></html>
+
+#trying the page again: http://10.65.172.110:65524/n0th1ng3ls3m4tt3r/: 
+curl -s -A 'a18672860d0510e5ab6699730763b250' http://10.65.172.110:65524/n0th1ng3ls3m4tt3r/
+<html>
+<head>
+<title>random title</title>
+<style>
+	body {
+	background-image: url("https://cdn.pixabay.com/photo/2018/01/26/21/20/matrix-3109795_960_720.jpg");
+	background-color:black;
+	}
+</style>
+</head>
+<body>
+<center>
+<img src="binarycodepixabay.jpg" width="140px" height="140px"/>
+<p>940d71e8655ac41efb5f8ab850668505b86dd64186a66e57d1483e7f5fe6fd81</p>
+</center>
+</body>
+</html>
+```
+<img src="images/task2_hash_hidden_dir.png" width="800" /><br />
+
+
+
+#### Q: What is the hidden directory?
+A: mypas***************
+
+
+Grabbed the hash from the above hidden path's HTML source code and tried running it through Hashcat: 
+```bash 
+echo '940d71e8655ac41efb5f8ab850668505b86dd64186a66e57d1483e7f5fe6fd81' > hash_flag1.txt
+
+# hashcat -m 1470 -a 0 hash_flag1.txt /usr/share/wordlists/rockyou.txt --status
+# #...
+# Session..........: hashcat                                
+# Status...........: Exhausted
+# Hash.Mode........: 1470 (sha256(utf16le($pass)))
+# Hash.Target......: 940d71e8655ac41efb5f8ab850668505b86dd64186a66e57d14...e6fd81
+# #...
+
+# hashcat -m 20800 -a 0 hash_flag1.txt /usr/share/wordlists/rockyou.txt --status
+# #...
+# Session..........: hashcat                                
+# Status...........: Exhausted
+# #...
+
+# hashcat -m 1400 -a 0 hash_flag1.txt /usr/share/wordlists/rockyou.txt --status
+# #...
+# Session..........: hashcat                                
+# Status...........: Exhausted
+# Hash.Mode........: 1400 (SHA2-256)
+
+
+# hashcat -m 6900 -a 0 hash_flag1.txt /usr/share/wordlists/rockyou.txt --status
+# Session..........: hashcat                                
+# Status...........: Exhausted
+# Hash.Mode........: 6900 (GOST R 34.11-94)
+
+#Tried formats: 
+"--format=gost" 
+"--format=HAVAL-256-3" 
+"--format=Panama" 
+"--format=po" 
+"--format=Raw-Keccak-256" 
+"--format=Raw-SHA256" 
+"--format=skein-256" 
+"--format=Raw-SM3" 
+"--format=Snefru-256" 
+"--format=Stribog-256"
+```
+
+Tried finding the easypeasy wordlist on AttackBox, but didn't see it. Eventually, used https://md5hashing.net with 
+Gost algorithm to decode the hash 940d71e8655ac41efb5f8ab850668505b86dd64186a66e57d1483e7f5fe6fd81. P.S. ran md5hashing.net through urlscan.io and VirusTotal.com prior to using it just to be sure. 
+
+<!-- 
+940d71e8655ac41efb5f8ab850668505b86dd64186a66e57d1483e7f5fe6fd81:mypasswordforthatjob 
+-->
+
+<img src="images/task2_binarycodepixabay.png" width="800" /><br />
+http://10.65.172.110:65524/n0th1ng3ls3m4tt3r/binarycodepixabay.jpg visual 
+reveals a binary number: ```10011010010000001010``` <br />
+
+
+
+Downloaded binarycodepixabay.jpg to the AttackBox and tried inspecting it with steghide: 
+```bash 
+steghide extract -sf binarycodepixabay.jpg
+Enter passphrase: *** 
+wrote extracted data to "secrettext.txt".
+
+cat secrettext.txt 
+username:boring
+password:
+01101001 01100011 01101111 01101110 01110110 01100101 01110010 01110100 01100101 01100100 01101101 01111001 01110000 01100001 01110011 01110011 01110111 01101111 01110010 01100100 01110100 01101111 01100010 01101001 01101110 01100001 01110010 01111001
+```
+
+
+
+TBD... 
+
+
