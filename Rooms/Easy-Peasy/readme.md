@@ -84,11 +84,13 @@ GENERATED WORDS: 4612
 END_TIME: Sun Nov 29 07:21:46 2026
 DOWNLOADED: 13836 - FOUND: 4
 ```
+<br />
 
  Pulling up http://10.65.148.10:80/hidden/whatever/index.html in FireFox, the Response showed: 
 ```html
- <p hidden>ZmxhZ3tmMXJzN19mbDRnfQ==</p>
+ <p hidden>ZmxhZ*******************</p>
 ```
+
 
 Ran it through CyberChef with the "From Base64" encoding: 
 ```bash 
@@ -129,8 +131,6 @@ The User-Agent string value looks like an MD5 or MD4 hash - a18672860d0510e5ab66
 hashcat -m 0 -a 0 hash_flag2.txt # MD5 
 john --format=Raw-MD5 --wordlist=/usr/share/wordlists/rockyou.txt hash_flag2.txt 
 ```
-
-
 <br />
 
 
@@ -151,6 +151,8 @@ curl -s -A 'a18672860d0510e5ab6699730763b250' http://10.65.161.140:65524/
   Fl4g 3 : flag{9fdafb**************************}
 ```
 <br />
+
+
 
 #### Q: What is the hidden directory?
 A: /n0th1ng3ls3m4tt3r
@@ -202,7 +204,7 @@ curl -s -A 'a18672860d0510e5ab6699730763b250' http://10.65.172.110:65524/n0th1ng
 
 
 
-#### Q: What is the hidden directory?
+#### Q: Using the wordlist that provided to you in this task crack the hash, what is the password?
 A: mypas***************
 
 
@@ -253,10 +255,13 @@ Tried finding the easypeasy wordlist on AttackBox, but didn't see it. Eventually
 Gost algorithm to decode the hash 940d71e8655ac41efb5f8ab850668505b86dd64186a66e57d1483e7f5fe6fd81. 
 
 P.S. Prior to opening the url, ran md5hashing.net through urlscan.io and VirusTotal.com, just to be sure. 
+<br />
 
-<!-- 
-940d71e8655ac41efb5f8ab850668505b86dd64186a66e57d1483e7f5fe6fd81:mypasswordforthatjob 
--->
+
+
+#### Q: What is the password to login to the machine via SSH?
+A: iconver********************
+
 
 <img src="images/task2_binarycodepixabay.png" width="800" /><br />
 http://10.65.172.110:65524/n0th1ng3ls3m4tt3r/binarycodepixabay.jpg visual 
@@ -266,7 +271,7 @@ reveals a binary number: ```10011010010000001010``` - not sure this'll be useful
 Downloaded binarycodepixabay.jpg to the AttackBox and tried inspecting it with steghide: 
 ```bash 
 steghide extract -sf binarycodepixabay.jpg
-Enter passphrase: *********** 
+Enter passphrase: mypas*************** 
 wrote extracted data to "secrettext.txt".
 
 cat secrettext.txt 
@@ -274,9 +279,57 @@ username:boring
 password:
 01101001 01100011 01101111 01101110 01110110 01100101 01110010 01110100 01100101 01100100 01101101 01111001 01110000 01100001 01110011 01110011 01110111 01101111 01110010 01100100 01110100 01101111 01100010 01101001 01101110 01100001 01110010 01111001
 ```
+Used CyberChef's Data format > "From Binary" recipe to convert the above binary value to plain text. 
+<br/>
 
 
 
-TBD... 
+
+#### Q: What is the user flag?
+A: flag{n0**************}
+
+
+```bash
+ssh -p 6498 boring@10.65.169.214
+#...
+boring@10.65.169.214's password: 
+#...
+ls -la
+total 40
+drwxr-xr-x 5 boring boring 4096 Jun 15  2020 .
+drwxr-xr-x 3 root   root   4096 Jun 14  2020 ..
+-rw------- 1 boring boring    2 Nov 29 17:52 .bash_history
+-rw-r--r-- 1 boring boring  220 Jun 14  2020 .bash_logout
+-rw-r--r-- 1 boring boring 3130 Jun 15  2020 .bashrc
+drwx------ 2 boring boring 4096 Jun 14  2020 .cache
+drwx------ 3 boring boring 4096 Jun 14  2020 .gnupg
+drwxrwxr-x 3 boring boring 4096 Jun 14  2020 .local
+-rw-r--r-- 1 boring boring  807 Jun 14  2020 .profile
+-rw-r--r-- 1 boring boring   83 Jun 14  2020 user.txt
+
+cat user.txt
+User Flag But It Seems Wrong Like It`s Rotated Or Something
+synt{a0jvgf33zfa0ez4y}
+```
+
+"unrotated" this key using CyberChef - synt{a0jvgf33zfa0ez4y}. Used "ROT13" recipe (after searching "rotate") in CyberChef's top left search box:   
+flag{n0**************}
+<br />
+
+#### Q: What is the root flag?
+A: 
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
