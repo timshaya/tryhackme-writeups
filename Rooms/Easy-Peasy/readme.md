@@ -250,7 +250,9 @@ echo '940d71e8655ac41efb5f8ab850668505b86dd64186a66e57d1483e7f5fe6fd81' > hash_f
 ```
 
 Tried finding the easypeasy wordlist on AttackBox, but didn't see it. Eventually, used https://md5hashing.net with 
-Gost algorithm to decode the hash 940d71e8655ac41efb5f8ab850668505b86dd64186a66e57d1483e7f5fe6fd81. P.S. ran md5hashing.net through urlscan.io and VirusTotal.com prior to using it just to be sure. 
+Gost algorithm to decode the hash 940d71e8655ac41efb5f8ab850668505b86dd64186a66e57d1483e7f5fe6fd81. 
+
+P.S. Prior to opening the url, ran md5hashing.net through urlscan.io and VirusTotal.com, just to be sure. 
 
 <!-- 
 940d71e8655ac41efb5f8ab850668505b86dd64186a66e57d1483e7f5fe6fd81:mypasswordforthatjob 
@@ -258,14 +260,13 @@ Gost algorithm to decode the hash 940d71e8655ac41efb5f8ab850668505b86dd64186a66e
 
 <img src="images/task2_binarycodepixabay.png" width="800" /><br />
 http://10.65.172.110:65524/n0th1ng3ls3m4tt3r/binarycodepixabay.jpg visual 
-reveals a binary number: ```10011010010000001010``` <br />
-
+reveals a binary number: ```10011010010000001010``` - not sure this'll be useful yet <br />
 
 
 Downloaded binarycodepixabay.jpg to the AttackBox and tried inspecting it with steghide: 
 ```bash 
 steghide extract -sf binarycodepixabay.jpg
-Enter passphrase: *** 
+Enter passphrase: *********** 
 wrote extracted data to "secrettext.txt".
 
 cat secrettext.txt 
