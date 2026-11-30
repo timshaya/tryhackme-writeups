@@ -400,7 +400,8 @@ flag{63a9f0**************************}
 ## Conclusion 
 
 Encoding != Encryption;  
-Hidden tags / Comments in code == bad;  
+Unlisted directories == can be found via enumeration;   
+Hidden tags / Comments in code  == bad;  
 Loose / Misconfigured permissions == bad; 
 
 
