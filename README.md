@@ -35,7 +35,7 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>CTF, ghostcat vulnerability, Nmap, Gobuster, GTFObins, privelege escalation</td>
     </tr>          
     <tr>
-        <td>Crack the Hash</td>
+        <td><a href="Rooms/Crack-the-Hash/readme.md">Crack the Hash</a></td>
         <td>Easy</td>
         <td>Linux</td>
         <td>Cracking hashes challenges using Hashcat, John the Ripper</td>
