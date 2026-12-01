@@ -33,14 +33,7 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>Linux</td>
         <td>Tomcat - ID'd recent vulnerabilities to try exploit the system, read files that you should not have access to.</td>
         <td>CTF, ghostcat vulnerability, Nmap, Gobuster, GTFObins, privelege escalation</td>
-    </tr>
-    <tr>
-        <td><a href="Rooms/Metasploit-Exploitation/readme.md">Metasploit: Exploitation</a></td>
-        <td>Easy</td>
-        <td>Linux</td>
-        <td>In progress</td>
-        <td>Learning module</td>
-    </tr>        
+    </tr>          
     <tr>
         <td>Crack the Hash</td>
         <td>Easy</td>
@@ -68,6 +61,20 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>Linux</td>
         <td></td>
         <td>CTF, Nmap, Gobuster, SSH, John The Ripper</td>
-    </tr>        
+    </tr>   
+    <tr>
+        <td><a href="Rooms/Metasploit-Exploitation/readme.md">Metasploit: Exploitation</a></td>
+        <td>Easy</td>
+        <td>Linux</td>
+        <td></td>
+        <td>Learning module</td>
+    </tr>    
+     <tr>
+        <td><a href="Rooms/Metasploit-Meterpreter/readme.md">Metasploit: Meterpreter</a></td>
+        <td>Easy</td>
+        <td>Linux</td>
+        <td></td>
+        <td>Learning module</td>
+    </tr>      
 </tbody>
 </table>

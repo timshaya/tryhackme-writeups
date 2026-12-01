@@ -1,8 +1,6 @@
 # Metasploit: Meterpreter 
 
 
-
-
 ## Task 1 - 4 
 
 Learning tasks, with no assignment questions.  
