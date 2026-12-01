@@ -60,7 +60,7 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>Easy</td>
         <td>Linux</td>
         <td>Locating a hidden directory to get initial access to a vulnerable machine. Then escalating privileges through a vulnerable cronjob.</td>
-        <td>CTF, CyberChef, Hashcat, curl, dirb, gobuster, Nmap, Apache, SSH</td>
+        <td>CTF, CyberChef, Hashcat, curl, dirb, gobuster, Nmap, Apache, SSH, steghide</td>
     </tr>  
     <tr>
         <td>Basic Pen Testing</td>
