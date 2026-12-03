@@ -28,6 +28,13 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>CTF; Enumeration with Nmap, dirb, gobuster; vulnerable node.js API; Command Injection</td>
     </tr>    
     <tr>
+        <td><a href="Rooms/Blue/readme.md">Blue</a></td>
+        <td>Easy</td>
+        <td>Windows</td>
+        <td>Deploy & hack into a Windows machine, leveraging common misconfigurations (SMB1).</td>
+        <td>CTF; Recon with Nmap; MS17-010; Gaining access & privelege escalation with Metasploit;</td>
+    </tr>    
+    <tr>
         <td><a href="Rooms/Tomghost/readme.md">tomghost</a></td>
         <td>Easy</td>
         <td>Linux</td>
