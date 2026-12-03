@@ -197,7 +197,7 @@ C:\Windows\system32>
 
 ## Task 3: Escalate 
 
-#### Q: 
+#### Q: If you haven't already, background the previously gained shell (CTRL + Z). Research online how to convert a shell to meterpreter shell in metasploit. What is the name of the post module we will use? (Exact path, similar to the exploit we previously selected) 
 A: post/multi/manage/shell_to_meterpreter
 
 ```bash
