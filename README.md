@@ -21,6 +21,13 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>CTF, Signature Validation, Signature Algorithm Downgrade, Weak Symmetric Secrets, Signature Algorithm Confusion, exp, Cross-Service Relay</td>
     </tr>
     <tr>
+        <td><a href="Rooms/Biblioteca/readme.md">Biblioteca</a></td>
+        <td>Medium</td>
+        <td>Linux</td>
+        <td>given the server's IP address, find the user flag & root flag</td>
+        <td>CTF; Enumeration with Nmap; initial access thru SQL injection with sqlmap; lateral movement using Hydra to crack weak password of another user; privelege escalation via sudo access of other user; Library Hijacking with Python</td>
+    </tr>   
+    <tr>
         <td><a href="Rooms/Ultra-Tech/readme.md">UltraTech</a></td>
         <td>Medium</td>
         <td>Linux</td>
