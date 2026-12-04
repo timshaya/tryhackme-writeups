@@ -1,8 +1,15 @@
 # Biblioteca
 
+This CTF room provides a target Lab Machine & AttackBox machine and asks "what is the user flag & root flag?" 
+
+Used -p- "all ports" param for CTF context purposes only (otherwise, it's too noisy).    
+
+
+#### Q: What is the user flag?
+A: 
 
 ```bash 
-nmap -sC -sV -vvv  -p- -oN bibliotec.nmap 10.66.152.33
+nmap -sC -sV -vvv -p- -oN bibliotec.nmap 10.66.152.33
 
 Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-12-03 04:41 UTC
 #...
@@ -40,9 +47,6 @@ Nmap done: 1 IP address (1 host up) scanned in 12.37 seconds
 
 ```
 
-
-#### Q: What is the user flag?
-A: 
 
 The above Nmap scan showed me there's a web server running on open port 8000: 
 ```bash 
@@ -268,8 +272,6 @@ sqlmap -u 'http://10.66.151.191:8000/login' --data='username=hazel&password=x' -
 
 
 ```
-
-
 
 
 
