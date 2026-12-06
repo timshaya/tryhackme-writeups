@@ -408,14 +408,14 @@ The key weakness was allowing privileged code invocation to accept environment s
 
 ### To defend against library hijacking, I'd recommend 
 
-Remove unnecessary environment control from privileged commands. 
+Removing unnecessary environment control from privileged commands:
 
 - avoid broad sudo rules that let users run arbitrary scripts as root,  
 - don’t preserve import- or loader-related variables such as PYTHONPATH unless there's a specific justified need
 - make privileged scripts, their parent directories, virtual environments, installed packages, and programming language startup/configuration files writable only by administrators, 
 - Don’t grant SETENV for code interpreters or compilers, 
 - use predictable, trusted library locations  
-- keep application and library directories non-writable by ordinary users
+- keep application and library directories non-writable by ordinary users.
 
 
 Earlier this year, Calif Research was quoted as estimating that 90% of the Fortune 500 companies are using Java / JVM  (<a href="https://futurism.com/artificial-intelligence/ai-breaking-software-powers-world" target="_blank">Futurism</a>, <a href="https://www.nytimes.com/2026/11/17/us/politics/ai-security-bug-java.html">NY Times</a>). 
