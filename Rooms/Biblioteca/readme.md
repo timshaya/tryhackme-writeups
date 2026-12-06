@@ -418,9 +418,20 @@ Remove unnecessary environment control from privileged commands.
 - keep application and library directories non-writable by ordinary users
 
 
-During the recent Java4Shell vulnerability disvlosure, I heard a statistic mentioned several times in the media, claiming that 90% or 95% of the Fortune 500 systems are using Java / JVM. If that's accurate, the above recommendations for the JVM environment: 
+Earlier this year, Calif Research was quoted as estimating that 90% of the Fortune 500 companies are using Java / JVM  (<a href="https://futurism.com/artificial-intelligence/ai-breaking-software-powers-world" target="_blank">Futurism</a>, <a href="https://www.nytimes.com/2026/11/17/us/politics/ai-security-bug-java.html">NY Times</a>). 
+If that's accurate, some JVM environment recommendations to defend against the possibility of library hijaking:  
+- don't include directories non-admin users can write to when specifying values for -cp/-classpath, CLASSPATH, and --module-path,
+- specify -cp/-classpath as a fixed, absolute value, 
+- double check any code that uses dynamic loading - audit URLClassLoader, ServiceLoader, reflection-based loading, JNI System.load/System.loadLibrary, and any code that builds class names or paths from input,  
+- Maven: consider using the <a href="https://www.baeldung.com/maven-enforcer-plugin" target="_blank">maven-enforcer-plugin</a> to <a href="https://maven.apache.org/enforcer/enforcer-rules/requireNoRepositories.html" target="_blank">restrict repositories</a>, and 
+<br />set the <a href="https://maven.apache.org/enforcer/enforcer-rules/requireFileChecksum.html" target="_blank">checksum policy</a> to fail so mismatched artifacts stop the build, 
+- Gradle: look into enabling dependency verification with <a href="https://docs.gradle.org/current/userguide/securing_dependencies.html" target="_blank">gradle/verification-metadata.xml</a> so artifact hashes and signatures are checked.
 
-TBD
+
+
+
+
+
 
 
 
