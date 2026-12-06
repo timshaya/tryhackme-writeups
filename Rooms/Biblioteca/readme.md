@@ -402,6 +402,26 @@ root@ip-10-66-176-169:~# cat root.txt
 THM{Py***********************}
 ```
 
+## Conclusion 
+
+The key weakness was allowing privileged code invocation to accept environment settings that could redirect code-level module imports. 
+
+### To defend against library hijacking, I'd recommend 
+
+Remove unnecessary environment control from privileged commands. 
+
+- avoid broad sudo rules that let users run arbitrary scripts as root,  
+- don’t preserve import- or loader-related variables such as PYTHONPATH unless there's a specific justified need
+- make privileged scripts, their parent directories, virtual environments, installed packages, and programming language startup/configuration files writable only by administrators, 
+- Don’t grant SETENV for code interpreters or compilers, 
+- use predictable, trusted library locations  
+- keep application and library directories non-writable by ordinary users
+
+
+During the recent Java4Shell vulnerability disvlosure, I heard a statistic mentioned several times in the media, claiming that 90% or 95% of the Fortune 500 systems are using Java / JVM. If that's accurate, the above recommendations for the JVM environment: 
+
+TBD
+
 
 
 
