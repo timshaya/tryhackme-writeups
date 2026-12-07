@@ -1,7 +1,8 @@
 # Biblioteca
 
-This CTF room provides a target Lab Machine & AttackBox machine and asks "what is the user flag & root flag?" 
-Used -p- "all ports" param for CTF context purposes only (otherwise, it's too noisy).    
+This CTF room explores a "library hijacking". It provides a target Lab Machine & AttackBox machine and asks "what is the user flag & root flag?" 
+<br/>For faster CTF context purposes, used noisy options like "-p-" all ports param.
+<br/>Added defense recommendations for library hijacking in the conclusion at the bottom, with additional options for Java/JVM set ups.      
 
 
 #### Q: What is the user flag?
