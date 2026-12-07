@@ -25,7 +25,7 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>Medium</td>
         <td>Linux</td>
         <td>given the server's IP address, find the user flag & root flag</td>
-        <td>CTF; Enumeration with Nmap; initial access thru SQL injection with sqlmap; lateral movement using Hydra to crack weak password of another user; privelege escalation via sudo access of other user; Library Hijacking with Python</td>
+        <td>CTF; Enumeration with Nmap; initial access thru SQL injection with sqlmap; lateral movement using Hydra to crack weak password of another user; privelege escalation via sudo access of other user; Library Hijacking</td>
     </tr>   
     <tr>
         <td><a href="Rooms/Ultra-Tech/readme.md">UltraTech</a></td>
