@@ -1,6 +1,6 @@
 # Hydra 
 
-Brute forcing HTML form (POST) and SSH passwords for the challenge questions in this one. 
+Brute forcing HTML form (POST), SSH passwords for the challenge questions in this one. Multiple formats supported &  listed in the original dev's <a href="https://github.com/vanhauser-thc/thc-hydra">repo</a>.
 
 ### Questions
 
@@ -71,5 +71,12 @@ molly@ip-10-66-145-123:~$ cat flag2.txt
 THM{c8******************************}
 
 ```
+
+### Conclusion 
+
+For HTTP Form attempts, pay careful attention to the "F" failure phrase to make sure it matches the phrase that comes back in the HTTP response for a wrong login attempt, e.g. ' http-post-form "/:username=^USER^&password=^PASS^:F=Your username or password is incorrect." '
+
+Also, for HTTP Form attempts, double check that the path is the actual landing page - "/" -->  "/login" - not the start page of the re-direct.   
+
 
 
