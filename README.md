@@ -89,6 +89,13 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>Linux</td>
         <td></td>
         <td>Learning module</td>
-    </tr>      
+    </tr>  
+     <tr>
+        <td><a href="Rooms/Hydra/readme.md">Hydra</a></td>
+        <td>Easy</td>
+        <td>Linux</td>
+        <td></td>
+        <td>Learning module</td>
+    </tr>          
 </tbody>
 </table>
