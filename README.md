@@ -54,14 +54,7 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>Linux</td>
         <td>Cracking hashes challenges using Hashcat, John the Ripper</td>
         <td>CTF, John The Ripper, Hashcat</td>
-    </tr>
-    <tr>
-        <td><a href="Rooms/Burp-Suite-Basics/readme.md">Burp Suite Basics</a></td>
-        <td>Easy</td>
-        <td>Linux</td>
-        <td></td>
-        <td>Burp Suite Community Edition</td>
-    </tr>     
+    </tr>    
     <tr>
         <td><a href="Rooms/Easy-Peasy/readme.md">Easy Peasy CTF</a></td>
         <td>Easy</td>
@@ -97,5 +90,12 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td></td>
         <td>Learning module</td>
     </tr>          
+    <tr>
+        <td><a href="Rooms/Burp-Suite-Basics/readme.md">Burp Suite Basics</a></td>
+        <td>Easy</td>
+        <td>Linux</td>
+        <td></td>
+        <td>Burp Suite Community Edition</td>
+    </tr>     
 </tbody>
 </table>
