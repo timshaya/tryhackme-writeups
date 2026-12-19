@@ -62,13 +62,22 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>Locating a hidden directory to get initial access to a vulnerable machine. Then escalating privileges through a vulnerable cronjob.</td>
         <td>CTF, CyberChef, Hashcat, curl, dirb, gobuster, Nmap, Apache, SSH, steghide</td>
     </tr>  
+<!--
     <tr>
         <td>Basic Pen Testing</td>
         <td>Easy</td>
         <td>Linux</td>
         <td></td>
         <td>CTF, Nmap, Gobuster, SSH, John The Ripper</td>
-    </tr>   
+    </tr>  
+-->
+     <tr>
+        <td><a href="Rooms/Shells-Overview/readme.md">Shells Overview</a></td>
+        <td>Easy</td>
+        <td>Linux</td>
+        <td></td>
+        <td>Learning module</td>
+    </tr>      
     <tr>
         <td><a href="Rooms/Metasploit-Exploitation/readme.md">Metasploit: Exploitation</a></td>
         <td>Easy</td>
@@ -96,6 +105,20 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>Linux</td>
         <td></td>
         <td>Burp Suite Community Edition</td>
-    </tr>     
+    </tr>  
+    <tr>
+        <td><a href="Rooms/SQLmap/readme.md">SQLmap</a></td>
+        <td>Easy</td>
+        <td>Linux</td>
+        <td></td>
+        <td>Learning module</td>
+    </tr>  
+     <tr>
+        <td><a href="Rooms/Gobuster/readme.md">Gobuster</a></td>
+        <td>Easy</td>
+        <td>Linux</td>
+        <td></td>
+        <td>Learning module</td>
+    </tr>            
 </tbody>
 </table>
