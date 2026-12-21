@@ -1,6 +1,5 @@
-# SeeTwo 
+# <a href="https://tryhackme.com/room/seetworoom" target="_blank">SeeTwo </a>
 
-https://tryhackme.com/room/seetworoom
 
 ### Task 1: Investigation 
 
@@ -52,10 +51,6 @@ drwx------ 46 root root     4096 Dec 16 18:01 ..
 -rw-r--r--  1 root root 12372032 Dec 16 17:25 evidence-1698376680956.zip
 -rw-r--r--  1 root root 11978792 Dec 16 20:43 file
 ```
-
-
-
-
 
 
 
