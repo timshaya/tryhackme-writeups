@@ -106,9 +106,12 @@ I'd start by setting up Snort 3 in IDS mode to listen just behind my Firewall fo
 
 ```bash
 
-alert icmp 10.10.4.2 25 -> 10.10.2.34 25 (msg:"Ping detected"; sid:1 rule:1) 
+# alert icmp 10.10.4.2 25 -> 10.10.2.34 25 (msg:"Ping detected"; sid:1 rule:1) 
 
-#Snort's custom rules (/local.snort) start at "sid:1000000" 
-alert tcp any any -> $HOME_NET (msg: "Possible SYN scan attempt"; sid:1000001; rule:2; rev:1;)
+#TODO: make this dynamic: metadata:created_at 2026-12-24;
+alert tcp any any -> $HOME_NET (msg: "Possible SYN scan attempt"; flags:S; detection_filter:track by_src, count 20, seconds 10; classtype:attempted-recon; priority:3; metadata:created_at 2026-12-24; sid:1000001; rule:2; rev:1;)
+# 
+#sid:1000001 - Snort's custom rules (/local.snort) start at "sid:1000000" 
+
 
 ```
