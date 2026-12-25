@@ -97,3 +97,18 @@ A: Ping Detected
 
 #### Q: What is the Signature ID (sid) of the rule that detects SSH?
 A: 1000002
+<br /> 
+
+
+#### Snort Rule Practice 
+
+I'd start by setting up Snort 3 in IDS mode to listen just behind my Firewall for anything that made it thru the firewall and was able to scan the internal network. Alerts should be less frequent than when Snort listens outside the firewall but each alert will need to be investigated thoroughly. 
+
+```bash
+
+alert icmp 10.10.4.2 25 -> 10.10.2.34 25 (msg:"Ping detected"; sid:1 rule:1) 
+
+#Snort's custom rules (/local.snort) start at "sid:1000000" 
+alert tcp any any -> $HOME_NET (msg: "Possible SYN scan attempt"; sid:1000001; rule:2; rev:1;)
+
+```
