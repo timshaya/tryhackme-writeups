@@ -97,21 +97,153 @@ A: Ping Detected
 
 #### Q: What is the Signature ID (sid) of the rule that detects SSH?
 A: 1000002
-<br /> 
+<br /> <br />
 
 
-#### Snort Rule Practice 
+
+## Snort Rules Practice 
 
 I'd start by setting up Snort 3 in IDS mode to listen just behind my Firewall for anything that made it thru the firewall and was able to scan the internal network. Alerts should be less frequent than when Snort listens outside the firewall but each alert will need to be investigated thoroughly. 
+<br />
 
+
+### Rules for recon attempt alerts   
+
+Had to look up the Control Bits of the TCP header for these to make more sense 
+[<a href="https://www.rfc-editor.org/info/rfc9293/#name-tcp-header-format" target="_blank">1</a>], 
+[<a href="https://www.ionos.com/digitalguide/server/know-how/introduction-to-tcp/#content-what-is-the-structure-of-the-tcp-header" target="_blank">2</a>], 
+[<a href="https://www.baeldung.com/cs/tcp-protocol-syn-ack" target="_blank">3</a>]:   
+
+#### Stealthier scans: 
 ```bash
+# sid:1000001; - Snort's custom rules (/local.snort) start at "sid:1000000" 
+# detection_filter:track by_src, count 20, seconds 10; - when the source IP sends 20 tcp SYNs within 10 seconds, alert 
+#   https://docs.snort.org/rules/options/post/detection_filter 
+# "count 20, seconds 10;" - might need tuning, if generates false positives consistently 
+# $HOME_NET - definted via SNORT config 
+# should avoid "SYN-ACK" messages because of "any any -> $HOME_NET", since SYN-ACK would be "$HOME_NET -> any any"
+alert tcp any any -> $HOME_NET any (
+    msg: "Possible SYN scan attempt"; 
+    flags:S; 
+    detection_filter:track by_src, count 20, seconds 10; 
+    classtype:attempted-recon; 
+    priority:3; 
+    sid:1000001; 
+    rule:2; 
+    rev:1;
+)
 
-# alert icmp 10.10.4.2 25 -> 10.10.2.34 25 (msg:"Ping detected"; sid:1 rule:1) 
+# flags:0; - no flags set, aka, all of the packet header's 8 Control Bits turned off (all bits = 0).
+#    the "Control Bits" octet of the tcp packet header would look like 00000000 in binary 
+alert tcp any any -> $HOME_NET any (
+    msg:"Possible Null scan attempt";
+    flags:0;
+    detection_filter:track by_src, count 30, seconds 20;
+    classtype:attempted-recon; 
+    priority:3; 
+    sid:1000002; 
+    rev:1;
+)
 
-#TODO: make this dynamic: metadata:created_at 2026-12-24;
-alert tcp any any -> $HOME_NET (msg: "Possible SYN scan attempt"; flags:S; detection_filter:track by_src, count 20, seconds 10; classtype:attempted-recon; priority:3; metadata:created_at 2026-12-24; sid:1000001; rule:2; rev:1;)
-# 
-#sid:1000001 - Snort's custom rules (/local.snort) start at "sid:1000000" 
+# flags:F - the "Control Bits" octet of the tcp packet header would look like 00000001 in binary  
+alert tcp any any -> $HOME_NET any (
+    msg:"Possible FIN scan probe"; 
+    flags:F; 
+    detection_filter:track by_src, count 30, seconds 20; 
+    classtype:attempted-recon; 
+    priority:3; 
+    sid:1000003; 
+    rev:1;
+)
 
+# flags:FPU - the XMAS scan sets the FIN, PSH, and URG flags. the "Control Bits" octet of the tcp packet header would look like 00101001 in binary. The Control Bits order is "CWR, ECE, URG, ACK, PSH, RST, SYN, FIN".   
+alert tcp any any -> $HOME_NET any (
+    msg:"Possible Xmas scan probe"; 
+    flags:FPU; 
+    detection_filter:track by_src, count 30, seconds 20; 
+    classtype:attempted-recon; 
+    priority:3; 
+    sid:1000004; 
+    rev:1;
+)
+
+# flags:FA - the Maimon scan sets the FIN, ACK flags. the "Control Bits" octet of the tcp packet header would look like 00010001 in binary (given Control Bits order: "CWR, ECE, URG, ACK, PSH, RST, SYN, FIN").  
+alert tcp any any -> $HOME_NET any (
+    msg:"Possible Maimon scan probe"; 
+    flags:FA; 
+    detection_filter:track by_src, count 30, seconds 20; 
+    classtype:attempted-recon; 
+    priority:3; 
+    sid:1000005; 
+    rev:1; 
+)
+```
+ 
+Noisier scans:  
+```bash  
+# Possible - TCP scan; noisy (but, so is ARTEX activity in 2026) 
+alert tcp any any -> $HOME_NET any (
+    msg:"Possible burst of established TCP connections"; 
+    flow:to_server,established; 
+    detection_filter:track by_src, count 30, seconds 20; 
+    classtype:attempted-recon; 
+    priority:3; 
+    sid:1000006; 
+    rev:1;
+)
+
+# Broad UDP burst indicator 
+alert udp any any -> $HOME_NET any (
+    msg:"Possible burst of UDP probes"; 
+    detection_filter:track by_src, count 30, seconds 20; 
+    classtype:attempted-recon; 
+    priority:3; 
+    sid:1000007; 
+    rev:1;
+)
+
+# IPv4 ICMP echo requests
+alert icmp any any -> $HOME_NET any (
+    msg:"Likely Burst of ICMPv4 echo requests"; 
+    itype:8; 
+    icode:0; 
+    detection_filter:track by_src, count 20, seconds 15; 
+    classtype:attempted-recon; 
+    priority:3; 
+    sid:1000008; 
+    rev:1;
+)
+
+# IPv6 ICMP echo requests
+alert icmp6 any any -> $HOME_NET any (
+    msg:"Likely burst of ICMPv6 echo requests"; 
+    itype:128; 
+    icode:0; 
+    detection_filter:track by_src, count 20, seconds 15; 
+    classtype:attempted-recon; 
+    priority:3; 
+    sid:1000009; 
+    rev:1;
+)
+
+# IPv4 mDNS multicast traffic (may be normal local discovery) 
+alert udp any any -> 224.0.0.251 5353 (
+    msg:"Likely high-rate IPv4 mDNS traffic"; 
+    detection_filter:track by_src, count 40, seconds 25; 
+    classtype:attempted-recon; 
+    priority:3; 
+    sid:1000010; 
+    rev:1;
+)
+
+# IPv6 mDNS multicast traffic (may be normal local discovery) 
+alert udp any any -> ff02::fb 5353 (
+    msg:"High-rate IPv6 mDNS traffic"; 
+    detection_filter:track by_src, count 40, seconds 20; 
+    classtype:attempted-recon; 
+    priority:3; 
+    sid:1000011; 
+    rev:1;
+)
 
 ```
