@@ -1,6 +1,6 @@
-## Snort Rules for local.snort 
+## Custom Snort Rules for Recon / Scanning & Enumeration Attempts 
 
-I'd start by setting up Snort 3 in IDS mode to listen just behind the Firewall for any scans that made it thru the firewall and were able to scan the internal network. Alerts should be less frequent than when Snort listens outside the firewall but each alert will need to be investigated thoroughly. 
+I'd start by setting up Snort 3 in NIDS mode to listen just behind the Firewall for any scans that made it thru the firewall and were able to scan the internal network. Alerts should be less frequent than when Snort listens outside the firewall but each alert will need to be investigated thoroughly. 
 <br />
 
 
@@ -27,7 +27,6 @@ alert tcp any any -> $HOME_NET any (
     classtype:attempted-recon; 
     priority:3; 
     sid:1000001; 
-    rule:2; 
     rev:1;
 )
 
@@ -75,6 +74,22 @@ alert tcp any any -> $HOME_NET any (
     sid:1000005; 
     rev:1; 
 )
+
+# Repeated first fragments from one source IP over a 60-second period 
+#   https://docs.snort.org/rules/options/non_payload/fragbits
+#   https://docs.snort.org/rules/options/non_payload/fragoffset 
+# A potentially useful starting point for spotting a burst of fragmentation, but it can also alert on legitimate fragmented traffic. Test it, compare the alerts with your network’s normal traffic and adjust the count and time window accordingly.
+alert ip any any -> $HOME_NET any (
+    msg:"Possible fragmented scan";
+    fragbits:M;
+    fragoffset:0;
+    detection_filter:track by_src, count 10, seconds 60;
+    classtype:attempted-recon;
+    priority:3;
+    sid:1000006;
+    rev:1;
+)
+
 ```
  
 #### Noisier scans, less likely to make it past the firewall:  
@@ -87,7 +102,7 @@ alert tcp any any -> $HOME_NET any (
     detection_filter:track by_src, count 30, seconds 20; 
     classtype:attempted-recon; 
     priority:3; 
-    sid:1000006; 
+    sid:1000007; 
     rev:1;
 )
 
@@ -97,7 +112,7 @@ alert udp any any -> $HOME_NET any (
     detection_filter:track by_src, count 30, seconds 20; 
     classtype:attempted-recon; 
     priority:3; 
-    sid:1000007; 
+    sid:1000008; 
     rev:1;
 )
 
@@ -109,7 +124,7 @@ alert icmp any any -> $HOME_NET any (
     detection_filter:track by_src, count 20, seconds 15; 
     classtype:attempted-recon; 
     priority:3; 
-    sid:1000008; 
+    sid:1000009; 
     rev:1;
 )
 
@@ -121,7 +136,7 @@ alert icmp6 any any -> $HOME_NET any (
     detection_filter:track by_src, count 20, seconds 15; 
     classtype:attempted-recon; 
     priority:3; 
-    sid:1000009; 
+    sid:1000010; 
     rev:1;
 )
 ```
@@ -140,7 +155,7 @@ alert udp any any -> 224.0.0.251 5353 (
     detection_filter:track by_src, count 40, seconds 25; 
     classtype:attempted-recon; 
     priority:3; 
-    sid:1000010; 
+    sid:1000011; 
     rev:1;
 )
 
@@ -150,7 +165,7 @@ alert udp any any -> ff02::fb 5353 (
     detection_filter:track by_src, count 40, seconds 20; 
     classtype:attempted-recon; 
     priority:3; 
-    sid:1000011; 
+    sid:1000012; 
     rev:1;
 )
 
