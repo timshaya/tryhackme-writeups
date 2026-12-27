@@ -103,3 +103,64 @@ A: Encode Data
 #### Q: Which micro-behavior refers to "Malware is capable of initiating HTTP communications"?
 A: HTTP Communication
 
+<br /><br />
+
+
+
+
+## Task 5: Disection CAPA Results Part 4: Namespaces 
+
+
+#### Q: Which top-level Namespace contains a set of rules specifically designed to detect behaviors, including obfuscation, packing, and anti-debugging techniques exhibited by malware to evade analysis?
+A: anti-analysis
+
+#### Q: Which namespace contains rules to detect virtual machine (VM) environments? Note that this is not the TLN or Top-Level Namespace.
+A: anti-vm/vm-detection 
+
+#### Q: Which Top-Level Namespace contains rules related to behaviors associated with maintaining access or persistence within a compromised system? This namespace is focused on understanding how malware can establish and maintain a presence within a compromised environment, allowing it to persist and carry out malicious activities over an extended period.
+A: persistence 
+
+#### Q: Which namespace under anti-analysis holds rules for known obfuscators such as Dotfuscator and SmartAssembly? 
+A: obfuscation 
+
+#### Q: Which Top-Level Namespace is a staging ground for rules that are not quite polished? 
+A: nursery 
+<br /><br />
+
+
+
+
+
+## Task 6: Disection CAPA Results Part 4: Capability  
+
+#### Q: What rule yaml file was matched if the Capability or rule name is check HTTP status code?
+A: check-http-status-code.yml 
+
+#### Q: What is the name of the Capability if the rule YAML file is reference-anti-vm-strings.yml? 
+A: reference anti-VM strings 
+
+#### Q: Which TLN or Top-Level Namespace includes the Capability or rule name run PowerShell expression?
+A: load-code 
+
+#### Q: Check the conditions inside the check-for-windows-sandbox-via-registry.yml rule file from this link. What is the value of the API ending in Ex that it is looking for?
+A: RegOpenKeyEx
+<br /><br />
+
+
+
+## Task 7: More Information, more Fun! 
+
+#### Q: Which parameter allows you to output the result of CAPA into a .json file?
+A: 
+
+#### Q: What tool allows you to interactively explore CAPA results in your web browser?
+A: CAPA Explorer Web
+
+#### Q: Which feature of this CAPA Web Explorer allows you to filter options or results? 
+A: Global Search Box
+<br /><br />
+
+
+
+
+

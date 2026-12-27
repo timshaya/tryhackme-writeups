@@ -105,7 +105,7 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>Linux</td>
         <td></td>
         <td>Burp Suite Community Edition</td>
-    </tr>  
+    </tr>      
     <tr>
         <td><a href="Rooms/SQLmap/readme.md">SQLmap</a></td>
         <td>Easy</td>
@@ -119,6 +119,22 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>Linux</td>
         <td></td>
         <td>Learning module</td>
-    </tr>            
+    </tr>    
+    <tr>
+        <td><a href="Rooms/CAPA/readme.md">CAPA</a></td>
+        <td>Easy</td>
+        <td>Windows</td>
+        <td></td>
+        <td>Learning module</td>
+    </tr>           
+    <tr>
+        <td><a href="Rooms/Snort/readme.md">Snort</a></td>
+        <td>Easy</td>
+        <td>Linux</td>
+        <td></td>
+        <td>Learning module. <br />
+        <a href="Rooms/Snort/snort-rules.md">Snort rules write up</a></td>
+    </tr>   
+
 </tbody>
 </table>
