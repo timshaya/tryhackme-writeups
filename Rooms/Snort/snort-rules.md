@@ -1,6 +1,6 @@
 ## Custom Snort Rules for Recon / Scanning & Enumeration Attempts 
 
-I'd start by setting up Snort 3 in NIDS mode to listen just behind the Firewall for any scans that made it thru the firewall and were able to scan the internal network. Alerts should be less frequent than when Snort listens outside the firewall but each alert will need to be investigated thoroughly. 
+For Snort 3 in NIDS mode, listening just behind the Firewall for any scans that made it thru the firewall and were able to scan the internal network. Alerts should be less frequent than when Snort listens outside the firewall but each alert will need to be investigated thoroughly. 
 <br />
 
 
@@ -168,7 +168,9 @@ alert udp any any -> ff02::fb 5353 (
     sid:1000012; 
     rev:1;
 )
-
 ```
 
+
+## Interesting reading based on recent events:  
+<a href="https://github.com/unixfreaxjp/malwaremustdie/blob/master/etc/artex-stix-osquery-sigma-kql-snort-suricata-yara/snort3/mmd-artex-snort3.rules">Snort 3 rules for ARTEX alerts</a> for signature-based attacks.  
 
