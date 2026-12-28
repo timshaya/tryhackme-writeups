@@ -53,7 +53,7 @@ A: -vv
 A: Get-Content 
 
 <br />
-<img src="/images/" width="800"> 
+<img src="images/capa1.png" width="800"> 
 <br /><br />
 
 
@@ -74,11 +74,12 @@ A: T1027.005
 A: launcher
 
 #### Q: Which MAEC value does CAPA assign to a file showing behaviors such as fetching additional payloads or resources from the internet?
-A: 
+A: downloader
 
-#### Q:
-A: 
+<br />
+<img src="images/capa2.png" width="800"> 
 <br /><br />
+
 
 
 
@@ -103,6 +104,8 @@ A: Encode Data
 #### Q: Which micro-behavior refers to "Malware is capable of initiating HTTP communications"?
 A: HTTP Communication
 
+<br />
+<img src="images/capa3.png" width="800"> 
 <br /><br />
 
 
@@ -151,7 +154,7 @@ A: RegOpenKeyEx
 ## Task 7: More Information, more Fun! 
 
 #### Q: Which parameter allows you to output the result of CAPA into a .json file?
-A: 
+A: -j 
 
 #### Q: What tool allows you to interactively explore CAPA results in your web browser?
 A: CAPA Explorer Web
