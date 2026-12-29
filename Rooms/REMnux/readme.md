@@ -635,7 +635,7 @@ A: csrss.exe
 #### Q: Continuing from the previous question (Question 4), what is the second (2nd) process identified suspected of having an injected code?
 A: winlogon.exe
 
-#### Q: By running vol3 with the DllList parameter, what is the file path or directory of the binary @WanaDecryptor@.exe? 
+#### Q: By running vol3 with the DllList parameter, what is the file path or directory of the binary [@)Wa-naDecryptor@ [dot} exe? 
 A: C:\Intel\ivecuqmanpnirkt615
 
 
