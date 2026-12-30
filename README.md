@@ -21,6 +21,13 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>CTF, Signature Validation, Signature Algorithm Downgrade, Weak Symmetric Secrets, Signature Algorithm Confusion, exp, Cross-Service Relay</td>
     </tr>
     <tr>
+        <td><a href="Rooms/Wifi-Attacking-Weak-EAP/readme.md">WiFi: Attacking Weak & Misconfigured EAP</a></td>
+        <td>Hard</td>
+        <td>Linux</td>
+        <td>Read an enterprise login off the air, then defeat EAP-TLS by stealing its CA key.</td>
+        <td>EAP-MD5, PEAP and EAP-TTLS, EAP-TLS, Monitor Mode, airmon-ng, airodump-ng, aireplay-ng, tshark, hashcat, MD5, downgrading attack, CA, EAP authentication methods enumeration with EAP_buster</td>
+    </tr>     
+    <tr>
         <td><a href="Rooms/Biblioteca/readme.md">Biblioteca</a></td>
         <td>Medium</td>
         <td>Linux</td>
