@@ -25,7 +25,7 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>Hard</td>
         <td>Linux</td>
         <td>Read an enterprise login off the air, then defeat EAP-TLS by stealing its CA key.</td>
-        <td>EAP-MD5, PEAP and EAP-TTLS, EAP-TLS, Monitor Mode, airmon-ng, airodump-ng, aireplay-ng, tshark, hashcat, MD5, downgrading attack, CA, EAP authentication methods enumeration with EAP_buster</td>
+        <td>EAP-MD5, PEAP and EAP-TTLS, EAP-TLS, Monitor Mode, airmon-ng, airodump-ng, aireplay-ng, tshark, hashcat, MD5, EAP authentication downgrade attack, CA, enumeration with EAP_buster, rogue AP simulation w/ hostapd-mana </td>
     </tr>     
     <tr>
         <td><a href="Rooms/Biblioteca/readme.md">Biblioteca</a></td>
@@ -41,6 +41,13 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>grey-box assessment, given the company's name (UltraTech) and server's IP address</td>
         <td>CTF; Enumeration with Nmap, dirb, gobuster; vulnerable node.js API; Command Injection</td>
     </tr>    
+    <tr>
+        <td><a href="Rooms/hLLM-Alone/readme.md">hLLM Alone</a></td>
+        <td>Easy</td>
+        <td>LLM</td>
+        <td>phishing analysis with LLMs, next-token, hallucination, typosquatting</td>
+        <td>THM's Advent of Cyber, 2026</td>
+    </tr>     
     <tr>
         <td><a href="Rooms/Blue/readme.md">Blue</a></td>
         <td>Easy</td>
