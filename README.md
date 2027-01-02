@@ -149,6 +149,5 @@ Walk-throughs and write-ups for TryHackMe rooms I've completed. Each write up in
         <td>Learning module. <br />
         <a href="Rooms/Snort/snort-rules.md">Snort rules write up</a></td>
     </tr>   
-
 </tbody>
 </table>
